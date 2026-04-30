@@ -78,6 +78,10 @@ resource "yandex_compute_instance" "vms" {
   }
 }
 ```
+
+![count lk yandex](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_count_lk_yandex.png)
+![count security groups](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_count_security_group.png)
+
 2. Создайте файл for_each-vm.tf. Опишите в нём создание двух ВМ для баз данных с именами "main" и "replica" **разных** по cpu/ram/disk_volume , используя мета-аргумент **for_each loop**. Используйте для обеих ВМ одну общую переменную типа:
 ```
 variable "each_vm" {
@@ -89,12 +93,17 @@ variable "each_vm" {
 4. Используйте функцию file в local-переменной для считывания ключа ~/.ssh/id_rsa.pub и его последующего использования в блоке metadata, взятому из ДЗ 2.
 5. Инициализируйте проект, выполните код.
 
+![count lk yandex](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_for_each_lk_yandex.png)
+![count security groups](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_for_each_sec_group.png)
+
 ------
 
 ### Задание 3
 
 1. Создайте 3 одинаковых виртуальных диска размером 1 Гб с помощью ресурса yandex_compute_disk и мета-аргумента count в файле **disk_vm.tf** .
 2. Создайте в том же файле **одиночную**(использовать count или for_each запрещено из-за задания №4) ВМ c именем "storage"  . Используйте блок **dynamic secondary_disk{..}** и мета-аргумент for_each для подключения созданных вами дополнительных дисков.
+
+![storage](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc3_storage_vm_with_disks.png)
 
 ------
 
@@ -119,6 +128,9 @@ replica ansible_host<внешний ip-адрес> fqdn=<полное домен
 storage ansible_host=<внешний ip-адрес> fqdn=<полное доменное имя виртуальной машины>
 ```
 Пример fqdn: ```web1.ru-central1.internal```(в случае указания переменной hostname(не путать с переменной name)); ```fhm8k1oojmm5lie8i22a.auto.internal```(в случае отсутвия перменной hostname - автоматическая генерация имени,  зона изменяется на auto). нужную вам переменную найдите в документации провайдера или terraform console.
+
+![inv file](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc4_inv_file.png)
+
 4. Выполните код. Приложите скриншот получившегося файла. 
 
 Для общего зачёта создайте в вашем GitHub-репозитории новую ветку terraform-03. Закоммитьте в эту ветку свой финальный код проекта, пришлите ссылку на коммит.   
@@ -150,6 +162,8 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 ]
 ```
 Приложите скриншот вывода команды ```terrafrom output```.
+
+![inv file](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc5_terraform_output.png)
 
 ------
 

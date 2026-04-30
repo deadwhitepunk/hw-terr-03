@@ -6,8 +6,8 @@ locals {
   ssh-keys = "ubuntu:${file("~/.ssh/id_ed25519.pub")}"
 }
 
-resource "yandex_compute_instance" "web" {
-depends_on = [ yandex_compute_instance.vms ]
+resource "yandex_compute_instance" "databases" {
+depends_on = [ yandex_compute_instance.web ]
 
   for_each = local.vms
   name        = each.value.vm_name

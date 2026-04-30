@@ -14,7 +14,7 @@ resources = {
 }
 
 OSName = "ubuntu-2004-lts"
-nat = true
+nat = false
 preemptible = true
 platform_id = "standard-v2"
 vpc_name = "develop"
@@ -28,7 +28,7 @@ each_vm = [
     disk_volume = 50
     platform_id = "standard-v2"
     core_fraction = 5
-    nat = true
+    nat = false
     preemptible = true
   },
   {
@@ -38,7 +38,7 @@ each_vm = [
     disk_volume = 30
     platform_id = "standard-v2"
     core_fraction = 20
-    nat = true
+    nat = false
     preemptible = true
   }
 ]

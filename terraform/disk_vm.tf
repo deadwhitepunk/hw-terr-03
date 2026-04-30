@@ -1,4 +1,4 @@
-resource "yandex_compute_disk" "disks" {
+resource "yandex_compute_disk" "storage_disks" {
   count = 3
   name = format("disk-%d", count.index + 1)
   size = var.disk_size
@@ -35,5 +35,12 @@ resource "yandex_compute_instance" "storage" {
   metadata = {
     serial-port-enable = var.metadata["all"].serial-port-enable
     ssh-keys           = var.metadata["all"].ssh-keys
+  }
+  
+  dynamic "secondary_disk" {
+    for_each = yandex_compute_disk.storage_disks
+    content {
+      disk_id = secondary_disk.value.id
+    }
   }
 }

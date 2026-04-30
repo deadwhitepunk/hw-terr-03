@@ -1,7 +1,7 @@
 data "yandex_compute_image" "ubuntu" {
   family = var.OSName
 }
-resource "yandex_compute_instance" "vms" {
+resource "yandex_compute_instance" "web" {
   count = 2
 
   name        = format("web-%d", count.index + 1)
