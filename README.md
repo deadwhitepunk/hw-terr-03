@@ -24,6 +24,8 @@
 Теперь пишем красивый код, хардкод значения не допустимы!
 ------
 
+### [ПАПКА С ПРОЕКТОМ TERRAFORM](https://github.com/deadwhitepunk/hw-terr-03/blob/main/terraform)
+
 ### Задание 1
 
 1. Изучите проект.
@@ -250,6 +252,8 @@ ${i["name"]} ansible_host=${i["network_interface"][0]["nat_ip_address"]} platfor
 Напишите  terraform выражения, которые сформируют списки:
 1. ["rc01","rc02","rc03","rc04",rc05","rc06",rc07","rc08","rc09","rc10....."rc99"] те список от "rc01" до "rc99"
 2. ["rc01","rc02","rc03","rc04",rc05","rc06","rc11","rc12","rc13","rc14",rc15","rc16","rc19"....."rc96"] те список от "rc01" до "rc96", пропуская все номера, заканчивающиеся на "0","7", "8", "9", за исключением "rc19"
+
+### [ПАПКА С ПРОЕКТОМ TERRAFORM](https://github.com/deadwhitepunk/hw-terr-03/blob/main/terraform)
 
 ### Критерии оценки
 
