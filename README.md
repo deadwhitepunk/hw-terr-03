@@ -167,20 +167,21 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 
 ------
 
-### Задание 6* (необязательное)
-
-1. Используя null_resource и local-exec, примените ansible-playbook к ВМ из ansible inventory-файла.
-Готовый код возьмите из демонстрации к лекции [**demonstration2**](https://github.com/netology-code/ter-homeworks/tree/main/03/demo).
-3. Модифицируйте файл-шаблон hosts.tftpl. Необходимо отредактировать переменную ```ansible_host="<внешний IP-address или внутренний IP-address если у ВМ отсутвует внешний адрес>```.
-
-Для проверки работы уберите у ВМ внешние адреса(nat=false). Этот вариант используется при работе через bastion-сервер.
-Для зачёта предоставьте код вместе с основной частью задания.
 
 ### Правила приёма работы
 
 В своём git-репозитории создайте новую ветку terraform-03, закоммитьте в эту ветку свой финальный код проекта. Ответы на задания и необходимые скриншоты оформите в md-файле в ветке terraform-03.
 
 В качестве результата прикрепите ссылку на ветку terraform-03 в вашем репозитории.
+1. Сделал ветку
+
+https://github.com/deadwhitepunk/hw-terr-03/commit/4e6f65c3318e1cabaf97febdea63256267e09865
+
+2. Удалил все файлы кроме проекта terraform
+
+https://github.com/deadwhitepunk/hw-terr-03/commit/37a766acf8d65c234055b3da92e569cdf60860d0
+
+
 
 Важно. Удалите все созданные ресурсы.
 
@@ -206,7 +207,12 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 ```
 Предложите выражение в terraform console, которое удалит из данной переменной 3 элемент из: subnet_ids и subnet_zones.(значения могут быть любыми) Образец конечного результата:
 ```
-> <некое выражение>
+> {
+   network_id = local.vpc.network_id
+   subnet_ids = concat([for i, v in local.vpc.subnet_ids : v if i != 2])
+   subnet_zones = concat([for i, v in local.vpc.subnet_zones : v if i != 2])
+}
+
 {
   "network_id" = "enp7i560tb28nageq0cc"
   "subnet_ids" = [
@@ -229,7 +235,15 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 ${i["name"]} ansible_host=${i["network_interface"][0]["nat_ip_address"] platform_id=${i["platform_id "]}}
 %{~ endfor ~}
 ```
+Ответ:
+Закрыли фигурные скобки после значения для ansible_host убрали пробел в значении platform_id и удалили лишнюю фигурную скобку после platform_id.
 
+```
+[webservers]
+%{~ for i in webservers ~}
+${i["name"]} ansible_host=${i["network_interface"][0]["nat_ip_address"]} platform_id=${i["platform_id"]}
+%{~ endfor ~}
+```
 ### Задание 9* (необязательное)
 Напишите  terraform выражения, которые сформируют списки:
 1. ["rc01","rc02","rc03","rc04",rc05","rc06",rc07","rc08","rc09","rc10....."rc99"] те список от "rc01" до "rc99"

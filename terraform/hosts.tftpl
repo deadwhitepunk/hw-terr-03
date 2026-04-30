@@ -17,3 +17,9 @@ ${vm.name} ansible_host=${vm.network_interface[0].ip_address} fqdn=${vm.fqdn}
 ansible_user=ubuntu
 ansible_ssh_private_key_file=~/.ssh/id_ed25519
 ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+
+#test
+[webservers]
+%{~ for i in webservers ~}
+${i["name"]} ansible_host=${i["network_interface"][0]["nat_ip_address"]} platform_id=${i["platform_id"]}
+%{~ endfor ~}
