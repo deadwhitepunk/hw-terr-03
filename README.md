@@ -82,7 +82,7 @@ resource "yandex_compute_instance" "vms" {
 ```
 
 ![count lk yandex](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_count_lk_yandex.png)
-![count security groups](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_count_security_group.png)
+![count security groups](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc2_count_security_group_in_vm.png)
 
 2. Создайте файл for_each-vm.tf. Опишите в нём создание двух ВМ для баз данных с именами "main" и "replica" **разных** по cpu/ram/disk_volume , используя мета-аргумент **for_each loop**. Используйте для обеих ВМ одну общую переменную типа:
 ```
