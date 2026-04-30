@@ -131,6 +131,8 @@ storage ansible_host=<внешний ip-адрес> fqdn=<полное доме�
 
 ![inv file](https://github.com/deadwhitepunk/hw-terr-03/blob/main/img/exc4_inv_file.png)
 
+Внешний IP не удалось вставить. Так как появились проблемы с Yandex Cloud. А именно  Error: Error while waiting operation to create instance: operation (id=fhmodhail74j6pmjgj1f) failed: rpc error: code = ResourceExhausted desc = RESOURCE_EXHAUSTED: Quota limit vpc.externalAddressesCreation.rate exceeded. И я не могу больше публиковать публичные IP. Поддержка отвечает следующее: "Подсказать точно, когда сбросится лимит по созданию публичных IP-адресов, с нашей стороны не получится, так как техническая поддержка не располагает этой информацией. Единственный способ узнать, сбросился ли он, — попробовать повторить операцию через какое-то время."
+
 4. Выполните код. Приложите скриншот получившегося файла. 
 
 Для общего зачёта создайте в вашем GitHub-репозитории новую ветку terraform-03. Закоммитьте в эту ветку свой финальный код проекта, пришлите ссылку на коммит.   
